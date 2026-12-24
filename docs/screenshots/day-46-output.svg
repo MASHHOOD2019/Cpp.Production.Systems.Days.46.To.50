@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="114" viewBox="0 0 920 114">
+<style>.t{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;fill:#e6edf3}.h{font-family:ui-monospace,monospace;font-size:13px;fill:#7ee787}</style>
+<rect width="920" height="114" rx="12" fill="#0d1117"/>
+<circle cx="24" cy="24" r="6" fill="#f85149"/><circle cx="46" cy="24" r="6" fill="#d29922"/><circle cx="68" cy="24" r="6" fill="#3fb950"/>
+<text x="92" y="29" class="h">$ g++ -std=c++17 -Wall -Wextra -Werror -O2 -pthread main.cpp -o rate_limiter</text>
+<text x="24" y="58" class="t">rate-limiter: all tests passed (burst, refill, isolation, retry-after, validation, 8-thread</text>
+<text x="24" y="80" class="t">contention=50/800, prune)</text>
+</svg>
