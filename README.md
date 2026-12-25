@@ -26,3 +26,19 @@ Run it:
 cd day-46-rate-limiter
 g++ -std=c++17 -Wall -Wextra -Werror -O2 -pthread main.cpp -o rate_limiter && ./rate_limiter
 ```
+
+## Day 47: Thread-Safe TTL + LRU Cache
+
+[`day-47-ttl-lru-cache/`](day-47-ttl-lru-cache/) - bounded cache combining
+least-recently-used eviction with per-entry time-to-live. One mutex guards the
+hash index and recency list so eviction order stays exact; expiry is lazy plus
+an explicit purge sweep, so no background thread exists to own. The clock is
+injectable, making TTL tests deterministic instead of sleep-based.
+`get`/`put`/`erase` are O(1) average.
+
+![Day 47 actual test output](docs/screenshots/day-47-output.svg)
+
+```bash
+cd day-47-ttl-lru-cache
+g++ -std=c++17 -Wall -Wextra -Werror -O2 -pthread main.cpp -o ttl_lru && ./ttl_lru
+```
