@@ -42,3 +42,22 @@ injectable, making TTL tests deterministic instead of sleep-based.
 cd day-47-ttl-lru-cache
 g++ -std=c++17 -Wall -Wextra -Werror -O2 -pthread main.cpp -o ttl_lru && ./ttl_lru
 ```
+
+## Day 49: Fail-Safe 2oo3 Sensor Interlock
+
+[`day-49-failsafe-interlock/`](day-49-failsafe-interlock/) - safety-critical
+protection logic in the style of plant interlock systems. A trip needs
+agreement from at least 2 of 3 channels, so one faulty-high sensor cannot
+shut the plant down; stale readings stop voting, and if fewer than two
+channels are fresh the interlock trips anyway (loss of information means
+stop). Debounce rejects single-sample spikes, the trip latches until an
+operator reset, and reset is refused unless every channel is fresh and below
+a lower reset threshold, so the output cannot chatter at the limit. Time is
+injected, making every test deterministic. `evaluate()` is O(1), no threads.
+
+![Day 49 actual test output](docs/screenshots/day-49-output.svg)
+
+```bash
+cd day-49-failsafe-interlock
+g++ -std=c++17 -Wall -Wextra -Werror -O2 main.cpp -o interlock && ./interlock
+```
